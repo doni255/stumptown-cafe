@@ -1,40 +1,15 @@
-import { useState, useEffect } from 'react';
-import { CafePage } from './CafePage';
-import { UninotePage } from './UninotePage';
-import { MeetingsDashboard } from './MeetingsDashboard';
-import './App.css';
+import './index.css'
 
 function App() {
-  const [currentPath, setCurrentPath] = useState(window.location.pathname);
-
-  useEffect(() => {
-    const handleLocationChange = () => {
-      setCurrentPath(window.location.pathname);
-      // Scroll to top when changing paths
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    };
-
-    // Listen to custom popstate events
-    window.addEventListener('popstate', handleLocationChange);
-    return () => window.removeEventListener('popstate', handleLocationChange);
-  }, []);
-
-  const navigateTo = (path: string) => {
-    window.history.pushState({}, '', path);
-    setCurrentPath(path);
-  };
-
-  // Render correct page component based on the URL path
-  if (currentPath === '/uninote') {
-    return <UninotePage onNavigate={navigateTo} />;
-  }
-
-  if (currentPath === '/meetings') {
-    return <MeetingsDashboard onNavigate={navigateTo} />;
-  }
-
-  // Default path serves the Stumptown Cafe landing page
-  return <CafePage onNavigate={navigateTo} />;
+  return (
+    <div className="app-container">
+      <header className="hero-section">
+        <h1 className="heading-hero">
+          Antigravity <span className="text-gradient">Tools</span>
+        </h1>
+      </header>
+    </div>
+  )
 }
 
-export default App;
+export default App
